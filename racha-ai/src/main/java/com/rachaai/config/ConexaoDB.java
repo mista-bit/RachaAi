@@ -13,8 +13,4 @@ public class ConexaoDB {
             return "desconhecido";
         }
     }
-    private static String configPath() {
-        String os = detectOS();
-    }
 }
-
