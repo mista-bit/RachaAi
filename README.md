@@ -73,4 +73,4 @@ As camadas `view`, `controller` e `dao` fazem parte da arquitetura planejada, ma
 
 ## Ajuda e contribuições
 
-Para relatar um problema ou propor uma melhoria, abra uma [issue](https://github.com/mista-bit/RachaAi/issues). Consulte [`CHANGELOG.md`](CHANGELOG.md) para alterações recentes e [`LICENSE`](LICENSE) para os termos de licença do repositório.
+Para relatar um problema ou propor uma melhoria, abra uma [issue](https://github.com/mista-bit/RachaAi/issues). Consulte [`CONTRIBUTING.md`](CONTRIBUTING.md) antes de enviar mudanças, [`CHANGELOG.md`](CHANGELOG.md) para alterações recentes e [`LICENSE`](LICENSE) para os termos de licença do repositório.
