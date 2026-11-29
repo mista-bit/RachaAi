@@ -7,10 +7,11 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Locale;
 
 public class ConexaoDB {
-    private static String detectOS() {
-        String osName = System.getProperty("os.name").toLowerCase();
+    private static String detectOS(String osName) {
+        osName = osName.toLowerCase(Locale.ROOT);
         if (osName.contains("win")) {
             return "windows";
         }
@@ -22,16 +23,28 @@ public class ConexaoDB {
         }
     }
     private static String configPath() {
-        String os = detectOS();
+        return configPath(
+                System.getProperty("os.name"),
+                System.getenv("APPDATA"),
+                System.getenv("XDG_CONFIG_HOME"),
+                System.getProperty("user.home"));
+    }
+    static String configPath(String osName, String appData, String xdgConfigHome, String userHome) {
+        String os = detectOS(osName);
         switch (os) {
             case "windows":
-                return System.getenv("APPDATA") + "\\RachaAi\\";
+                if (appData == null || appData.isBlank()) {
+                    throw new IllegalStateException("A variável APPDATA não está definida.");
+                }
+                return appData + "\\RachaAi\\";
             case "linux":
-                String path = System.getenv("XDG_CONFIG_HOME");
-                if (path != null && !path.isEmpty()) {
-                    return path + "/RachaAi/";
+                if (xdgConfigHome != null && !xdgConfigHome.isBlank()) {
+                    return xdgConfigHome + "/RachaAi/";
                 } else {
-                    return System.getProperty("user.home") + "/.config/RachaAi/";
+                    if (userHome == null || userHome.isBlank()) {
+                        throw new IllegalStateException("O diretório pessoal do usuário não está definido.");
+                    }
+                    return userHome + "/.config/RachaAi/";
                 }
             default:
                 throw new IllegalStateException("Erro ao identificar o sistema operacional. Caminho de configuração não definido.");
