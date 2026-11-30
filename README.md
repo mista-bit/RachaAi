@@ -1,6 +1,6 @@
 # RachaAí
 
-Aplicação Java para organizar despesas compartilhadas, faturas e compras parceladas. O projeto está em desenvolvimento: atualmente inclui os modelos de domínio e a infraestrutura inicial de conexão com PostgreSQL; a interface desktop, os DAOs e os fluxos completos da aplicação ainda não estão implementados.
+Aplicação Java para organizar despesas compartilhadas, faturas e compras parceladas. O projeto está em desenvolvimento: atualmente inclui modelos de domínio, DAOs, regras para divisão de despesas e infraestrutura de conexão com PostgreSQL; a interface desktop e os fluxos completos da aplicação ainda não estão implementados.
 
 ## Tecnologias
 
@@ -32,7 +32,7 @@ Para executar um teste específico:
 
 ```shell
 mvn -Dtest=AppTest test
-mvn -Dtest=AppTest#testApp test
+mvn -Dtest=AppTest#applicationPrintsGreeting test
 ```
 
 O ponto de entrada atual ainda é um placeholder de console, não uma aplicação desktop pronta. Depois de empacotar, ele pode ser executado com:
@@ -67,9 +67,11 @@ Não versionar credenciais. A aplicação atualmente não chama `ConexaoDB` ao i
 
 - `racha-ai/src/main/java/com/rachaai/model/`: modelos `Pessoa`, `Fatura` e `Lancamento`.
 - `racha-ai/src/main/java/com/rachaai/config/`: conexão PostgreSQL e exceção de configuração incompleta.
+- `racha-ai/src/main/java/com/rachaai/dao/`: acesso a dados de pessoas e faturas.
+- `racha-ai/src/main/java/com/rachaai/service/`: divisão de despesas.
 - `racha-ai/src/test/java/com/rachaai/`: testes JUnit 5.
 
-As camadas `view`, `controller` e `dao` fazem parte da arquitetura planejada, mas ainda não existem no código. Quando implementadas, a view deve encaminhar eventos ao controller, e o acesso SQL deve ficar nos DAOs.
+As camadas `view` e `controller` fazem parte da arquitetura planejada, mas ainda não existem no código. Quando implementadas, a view deve encaminhar eventos ao controller.
 
 ## Ajuda e contribuições
 

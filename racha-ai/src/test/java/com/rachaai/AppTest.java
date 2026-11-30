@@ -1,25 +1,25 @@
 package com.rachaai;
 
+import org.junit.jupiter.api.Test;
+
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class AppTest {
     @Test
-    void testApp() {
+    void applicationPrintsGreeting() {
+        PrintStream originalOut = System.out;
         ByteArrayOutputStream output = new ByteArrayOutputStream();
-        PrintStream originalOutput = System.out;
-
-        try (PrintStream capturedOutput = new PrintStream(output, true, StandardCharsets.UTF_8)) {
-            System.setOut(capturedOutput);
+        try (PrintStream capturedOut = new PrintStream(output)) {
+            System.setOut(capturedOut);
             App.main(new String[0]);
         } finally {
-            System.setOut(originalOutput);
+            System.setOut(originalOut);
         }
 
-        assertEquals("Hello World!", output.toString(StandardCharsets.UTF_8).trim());
+        assertEquals("Hello World!" + System.lineSeparator(), output.toString(StandardCharsets.UTF_8));
     }
 }

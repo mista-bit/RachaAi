@@ -64,7 +64,7 @@ public class ConexaoDB {
         File configDir = new File(onlyPath);
         if (!configDir.exists()) {
             configDir.mkdirs();
-        } 
+        }
         if (!configFile.exists()) {
             try (FileOutputStream output = new FileOutputStream(configFile);) {
                 props.store(output, "Configurações do Banco de Dados");
@@ -95,4 +95,3 @@ public class ConexaoDB {
         return DriverManager.getConnection(url, usuario, senha);
     }
 }
-
